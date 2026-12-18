@@ -2,6 +2,7 @@ export default class HashMap {
     constructor(){
         this.capacity = 16
         this.loadFactor = 0.75
+        this.maxBuckets = this.capacity * this.loadFactor
         this.buckets = []
         this.buckets.length = this.capacity
     }
@@ -34,11 +35,15 @@ export default class HashMap {
                 }
             }
         }
-        // if (!this.buckets[hascode])
-        // linkedListElem
-        // for (let i = 0; i < )
-        // console.log(hashCode)
-        // console.log(this.buckets[hashCode])
+        if (this.length() > this.maxBuckets) {
+            const entries = this.entries()
+            this.capacity *= 2
+            this.maxBuckets = this.capacity * this.loadFactor
+            this.clear() // also adjusts length to capacity
+            for (let entry of entries){
+                this.set(entry[0], entry[1])
+            }
+        }
     }
 
     get(key){
@@ -88,12 +93,7 @@ export default class HashMap {
                 delete this.buckets[hashCode] 
                 return true
             } else {
-                while (true) {       
-                    // if (node.key === key && !node.next) {
-                    //     // node = undefined doesn't work as node is a reference and assiging a new value to it changes what it references. node.next = undefined does work, as can be seen below. If it was a larger object, I would use node.next and change the entire logic of the loop for that to work. But because it's only 2 properties, I didn't bother and just deleted them instead.
-                    //     delete node.key
-                    //     delete node.value
-                    //     return true
+                while (true) {
                     if (node.key === key && node.next) {
                         node.key = node.next.key
                         node.value = node.next.value
@@ -139,8 +139,65 @@ export default class HashMap {
     }
 
     clear(){
-        this.buckets.splice(0, this.capacity)
+        this.buckets = []
         this.buckets.length = this.capacity   
+    }
+
+    keys(){
+        let keysArr = []
+        for (let node of this.buckets){
+            while (true){
+                if (!(node === undefined)){
+                    keysArr.push(node.key)
+                    if (node.next){
+                        node = node.next
+                    } else {
+                        break
+                    }
+                } else {
+                    break
+                }
+            }
+        }
+        return keysArr
+    }
+
+    values(){
+        let valuesArr = []
+        for (let node of this.buckets){
+            while (true){
+                if (!(node === undefined)){
+                    valuesArr.push(node.value)
+                    if (node.next){
+                        node = node.next
+                    } else {
+                        break
+                    }
+                } else {
+                    break
+                }
+            }
+        }
+        return valuesArr
+    }
+    
+    entries(){
+        let entriesArr = []
+        for (let node of this.buckets){
+            while (true){
+                if (!(node === undefined)){
+                    entriesArr.push([node.key, node.value])
+                    if (node.next){
+                        node = node.next
+                    } else {
+                        break
+                    }
+                } else {
+                    break
+                }
+            }
+        }
+        return entriesArr        
     }
 }
 
@@ -148,7 +205,22 @@ let myHashMap = new HashMap()
 myHashMap.set("zdgsgsagasgasg", "sdadsdsadasdasdasda")
 myHashMap.set("b", "d")
 myHashMap.set("h", "dfd")
-myHashMap.clear()
-// console.log(myHashMap.length())
+myHashMap.set("1", "1")
+myHashMap.set("2", "2")
+myHashMap.set("3", "3")
+myHashMap.set("4", "4")
+myHashMap.set("5", "5")
+myHashMap.set("6", "6")
+myHashMap.set("7", "7")
+myHashMap.set("8", "8")
+myHashMap.set("9", "9")
+myHashMap.set("10", "10")
+myHashMap.set("11", "11")
+myHashMap.set("12", "12")
+myHashMap.set("13", "13")
+myHashMap.set("14", "14")
+myHashMap.set("15", "15")
+console.log(myHashMap.entries())
 console.log(myHashMap.buckets)
+
 
