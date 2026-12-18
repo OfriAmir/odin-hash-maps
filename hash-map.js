@@ -40,9 +40,10 @@ export default class HashMap {
         }
         if (this.length() > this.maxBuckets) {
             const entries = this.entries()
+            //clear should be first and only then change capacity, cause clear itself changes the capacity to the initial capacity.
+            this.clear()
             this.capacity *= 2
             this.maxBuckets = this.loadFactor * this.capacity
-            this.clear()
             this.buckets.length = this.capacity
             for (let entry of entries){
                 this.set(entry[0], entry[1])
@@ -144,7 +145,9 @@ export default class HashMap {
 
     clear(){
         this.buckets = []
-        this.buckets.length = this.initialCapacity
+        this.capacity = this.initialCapacity
+        this.buckets.length = this.capacity
+
     }
 
     keys(){
