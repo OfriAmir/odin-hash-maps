@@ -1,8 +1,11 @@
 export default class HashMap {
-    constructor(){
-        this.capacity = 16
-        this.loadFactor = 0.75
-        this.maxBuckets = this.capacity * this.loadFactor
+    constructor(loadFactor = 0.75, capacity = 16){
+        if (loadFactor < 0.75 || loadFactor > 1) throw RangeError("load Factor must be between 0.75 and 1")
+        this.loadFactor = loadFactor
+        if (capacity !== 16) throw RangeError("Only accepts initial capacity of 16 for now...")
+        this.initialCapacity = capacity // for this.clear()
+        this.capacity = capacity
+        this.maxBuckets = this.loadFactor * this.capacity
         this.buckets = []
         this.buckets.length = this.capacity
     }
@@ -38,8 +41,9 @@ export default class HashMap {
         if (this.length() > this.maxBuckets) {
             const entries = this.entries()
             this.capacity *= 2
-            this.maxBuckets = this.capacity * this.loadFactor
-            this.clear() // also adjusts length to capacity
+            this.maxBuckets = this.loadFactor * this.capacity
+            this.clear()
+            this.buckets.length = this.capacity
             for (let entry of entries){
                 this.set(entry[0], entry[1])
             }
@@ -140,7 +144,7 @@ export default class HashMap {
 
     clear(){
         this.buckets = []
-        this.buckets.length = this.capacity   
+        this.buckets.length = this.initialCapacity
     }
 
     keys(){
@@ -200,27 +204,5 @@ export default class HashMap {
         return entriesArr        
     }
 }
-
-let myHashMap = new HashMap()
-myHashMap.set("zdgsgsagasgasg", "sdadsdsadasdasdasda")
-myHashMap.set("b", "d")
-myHashMap.set("h", "dfd")
-myHashMap.set("1", "1")
-myHashMap.set("2", "2")
-myHashMap.set("3", "3")
-myHashMap.set("4", "4")
-myHashMap.set("5", "5")
-myHashMap.set("6", "6")
-myHashMap.set("7", "7")
-myHashMap.set("8", "8")
-myHashMap.set("9", "9")
-myHashMap.set("10", "10")
-myHashMap.set("11", "11")
-myHashMap.set("12", "12")
-myHashMap.set("13", "13")
-myHashMap.set("14", "14")
-myHashMap.set("15", "15")
-console.log(myHashMap.entries())
-console.log(myHashMap.buckets)
 
 
